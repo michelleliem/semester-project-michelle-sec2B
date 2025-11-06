@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body,
+      html {
+        height: 100%;
+        width: 100%;
+        overflow-x: hidden;
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        padding: 18px;
+        z-index: 100;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        font-size: 18px;
+        font-weight: 500;
+        transition: all 0.3s;
+        padding: 8px 16px;
+        border-radius: 4px;
+      }
+
+      nav a:hover {
+        color: #ffcc00;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      section {
+        display: none;
+        min-height: 100vh;
+        width: 100%;
+      }
+
+      section.active {
+        display: block;
+      }
+
+      /* Beranda Styles */
+      #beranda {
+        padding-top: 70px;
+      }
+
+      .hero {
+        height: 100vh;
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+          url("Screenshot\ 2025-11-06\ 160428.png");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+        padding: 0 20px;
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+      }
+
+      .hero p {
+        font-size: 1.5rem;
+        max-width: 800px;
+        margin-bottom: 30px;
+        line-height: 1.6;
+      }
+
+      .scroll-indicator {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: white;
+        font-size: 1.2rem;
+        animation: bounce 2s infinite;
+      }
+
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateY(0) translateX(-50%);
+        }
+        40% {
+          transform: translateY(-10px) translateX(-50%);
+        }
+        60% {
+          transform: translateY(-5px) translateX(-50%);
+        }
+      }
+
+      .content-section {
+        padding: 80px 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 50px;
+        color: #333;
+        position: relative;
+      }
+
+      .section-title:after {
+        content: "";
+        display: block;
+        width: 100px;
+        height: 4px;
+        background: #ffcc00;
+        margin: 15px auto;
+        border-radius: 2px;
+      }
+
+      .culture-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 40px;
+        margin-bottom: 80px;
+      }
+
+      .culture-card {
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .culture-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+      }
+
+      .culture-img {
+        height: 250px;
+        width: 100%;
+        object-fit: cover;
+      }
+
+      .culture-content {
+        padding: 25px;
+      }
+
+      .culture-content h3 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+        color: #333;
+      }
+
+      .culture-content p {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+
+      .quote-section {
+        background: #f8f9fa;
+        padding: 80px 20px;
+        text-align: center;
+      }
+
+      .quote {
+        max-width: 800px;
+        margin: 0 auto;
+        font-size: 1.8rem;
+        line-height: 1.6;
+        color: #444;
+        font-style: italic;
+        position: relative;
+        padding: 0 40px;
+      }
+
+      .quote:before,
+      .quote:after {
+        content: '"';
+        font-size: 4rem;
+        color: #ffcc00;
+        position: absolute;
+        opacity: 0.5;
+      }
+
+      .quote:before {
+        top: -20px;
+        left: 0;
+      }
+
+      .quote:after {
+        bottom: -40px;
+        right: 0;
+      }
+
+      .quote-author {
+        margin-top: 30px;
+        font-size: 1.2rem;
+        color: #666;
+        font-weight: 500;
+      }
+
+      /* Artikel Styles */
+      #artikel {
+        padding-top: 80px;
+        background: #f5f5f5;
+        min-height: 100vh;
+      }
+
+      .artikel-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+
+      .artikel-card {
+        background: white;
+        border-radius: 10px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .artikel-card h2 {
+        color: #333;
+        margin-bottom: 15px;
+        font-size: 1.8rem;
+      }
+
+      .artikel-card p {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+
+      .read-more {
+        display: inline-block;
+        background: #ffcc00;
+        color: #333;
+        padding: 10px 20px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: background 0.3s;
+      }
+
+      .read-more:hover {
+        background: #e6b800;
+      }
+
+      /* Tentang Saya Styles */
+      #tentang-saya {
+        padding-top: 80px;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .profile-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 40px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 40px;
+        align-items: center;
+      }
+
+      .profile-img {
+        flex: 1;
+        min-width: 300px;
+        text-align: center;
+      }
+
+      .profile-img img {
+        width: 100%;
+        max-width: 350px;
+        border-radius: 50%;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .profile-info {
+        flex: 2;
+        min-width: 300px;
+      }
+
+      .profile-info h1 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        color: #333;
+      }
+
+      .profile-info h2 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        color: #666;
+        font-weight: 400;
+      }
+
+      .profile-info p {
+        font-size: 1.1rem;
+        line-height: 1.7;
+        color: #555;
+        margin-bottom: 25px;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+      }
+
+      .social-links a {
+        display: inline-block;
+        width: 40px;
+        height: 40px;
+        background: #333;
+        color: white;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 40px;
+        transition: background 0.3s;
+      }
+
+      .social-links a:hover {
+        background: #ffcc00;
+      }
+
+      /* Footer */
+      footer {
+        background: #333;
+        color: white;
+        text-align: center;
+        padding: 30px 20px;
+      }
+
+      footer p {
+        margin-bottom: 10px;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        nav {
+          gap: 20px;
+          padding: 15px;
+        }
+
+        nav a {
+          font-size: 16px;
+        }
+
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero p {
+          font-size: 1.2rem;
+        }
+
+        .culture-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .profile-container {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="#" onclick="showSection('beranda')">Beranda</a>
+      <a href="#" onclick="showSection('artikel')">Artikel</a>
+      <a href="#" onclick="showSection('tentang Saya')">Tentang Saya</a>
+    </nav>
+
+    <!-- Beranda Section -->
+    <section id="beranda" class="active">
+      <div class="hero">
+        <h1>Benang Nusantara</h1>
+        <p>
+          Menjelajahi kekayaan warisan budaya Indonesia yang beragam dan
+          mempesona
+        </p>
+        <div class="scroll-indicator">Scroll ke bawah</div>
+      </div>
+
+      <div class="content-section">
+        <h2 class="section-title">Tentang Apa?</h2>
+
+        <div class="culture-grid">
+          <div class="culture-card">
+            <img
+              src="32ea90b53541c1790d6d65380a2788a2.jpg"
+              alt="Tari Tradisional"
+              class="culture-img"
+            />
+            <div class="culture-content">
+              <h3>Keberagaman yang Menyatukan</h3>
+              <p>
+                Indonesia memiliki ribuan budaya, bahasa, dan adat istiadat dari Sabang sampai Merauke. Meskipun berbeda, semuanya menyatu bentuk jati diri bangsa yang kuat melalui nilai gotong royong dan saling menghormati.
+
+              </p>
+            </div>
+          </div>
+
+          <div class="culture-card">
+            <img
+              src="03b4cc4f5a471bc8479e0205a87c76ba.jpg"
+              alt="Wayang Kulit"
+              class="culture-img"
+            />
+            <div class="culture-content">
+              <h3>Warisan yang Harus Dijaga</h3>
+              <p>
+                Modernisasi dan globalisasi membuat budaya tradisional semakin terpinggirkan. Karena itu, menjaga dan melestarikan budaya adalah tanggung jawab bersama agar warisan leluhur tetap hidup di hati generasi muda.
+
+              </p>
+            </div>
+          </div>
+
+          <div class="culture-card">
+            <img
+              src="69f84d8a60907f0dc49c6ee1035eb1d4.jpg"
+              alt="Wayang Kulit"
+              class="culture-img"
+            />
+            <div class="culture-content">
+              <h3>Inovasi dalam Pelestarian</h3>
+              <p>
+                Teknologi kini menjadi sarana efiktif untuk mengenalkan budaya Indoensia ke dunia. Melalui media social dalam platform digital, tradisi lokal dapat dikemas secara kreatif tanpa menghilangkan nilai aslinya.
+              </p>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-section">
+        <div class="quote">
+          Budaya adalah cerminan jiwa bangsa. Melestarikan budaya berarti
+          menjaga identitas dan jati diri kita sebagai bangsa Indonesia.
+        </div>
+        <div class="quote-author">- Pepatah Nusantara</div>
+      </div>
+    </section>
+
+    <!-- Artikel Section -->
+    <div class="artikel-card">
+      <h2>Anyaman Budaya Nusantara: Benang yang Menyatukan Indonesia</h2>
+    
+      <h4>Penulis: Michelle Liem</h4>
+      <h4>Tanggal Ditulis: 29 Oktober 2025</h4>
+      <br><br>
+    
+      <style>
+        .artikel-card p {
+          text-indent: 40px;
+          text-align: justify;
+          line-height: 1.6;
+          margin-bottom: 15px;
+        }
+      </style>
+    
+      <p>
+        Indonesia dikenal sebagai negara yang kaya akan keberagaman budaya, adat, dan tradisi dari Sabang sampai Merauke. Setiap darah memiliki keunikan yang membentuk mozaik indah bernama Nusantara. Di tengah perbedaan bahasa, pakaian, dan kebiasaan, tersimpan benang halus yang menyatukan bangsa ini, yaitu nilai kebersamaan, gotong royong, dan rasa saling menghormati.
+      </p>
+    
+      <p>
+        Keberagaman budaya Indonesia tampak jelas dalam berbagai bentuk. Di Jawa, batik dikenal dengan motifnya yang sarat makna filosofis, melambangkan kesabaran dan kebijaksanaan. Di Sumatera Utara, masyarakat Batak memiliki ulos sebagai simbol kasih dan penghormatan antar anggota keluarga. Di Nusa Tenggara Timur, tenun ikat menjadi keunggulan daerah yang diwariskan turun-temurun. Dari Aceh, Tari Saman menggambarkan kekompakan dan keharmonisan melalui gerak yang serempak dan dinamis. Tidak hanya melalui pakaian, atau tariam, adat istiadat juga menjadi cerminan nilai luhur masyarakat Indonesia. Meskipun berbeda bentuk dan makna, semuanya mengajarkan nilai yang sama: kebersamaan, rasa syukur, dan penghormatan terhadap alam serta sesama manusia. (Sumber: Giatja Bungo, Perspektif Agama dan Kebudayaan dalam Kehidupan Masyarakat Indonesia)
+      </p>
+    
+      <p>
+        Namun, di era modernisasi dan globalisasi, tantangan untuk menjaga warisan budaya semakin besar. Budaya luar dengan mudah masuk melalui teknologi dan media social, sering kali membuat generasi muda melupakan akar tradisi sendiri. Menurut data Badan Pusat Statistik (BPS) tahun 2023, minat generasi muda terhadap kesenian tradisional menurun sekitar 15% dalam lima tahun terakhir, terutama di kota-kota besar. Karena itu, melestarikan budaya tidak hanya menjadi tugas pemerintah atau orang tua, tetapi tanggung jawab seluruh warga Indonesia. Mengikuti festival daerah, mengenakan pakaian tradisional, belajar tarian atau alat musik tradisional, setra mengunjungi museum budaya adalah langkah-langkah sederhana untuk menyembuhkan rasa cinta terhadap tanah air (Sumber: Badan Pusat Statistik, Statistik Kebudayaan Indonesia 2023)
+      </p>
+    
+      <p>
+        Keberagaman budaya Indonesia bukanlah penghalang, melainkan kekuatan yang mempererat persatuan. Seperti anyaman kain yang indah, setiap helai benang, setiap adat, tradisi, dan kepercayaan, menyatu membentuk identitas bangsa. Dari perbedaan, kita belajar untuk menghargai, dari keberagaman, kita menemukan makna sejati persatuan. Nilai-nilai Pancasila seperti kemanusiaan yang adil dan beradab serta persatuan Indonesia hidup dalam cara masyarakat saling menolong dan bekerja sama tanpa memandang suku atau agama. Nilai demokrasi juga terlihat dalam semangat musyawarah untuk mencapai mufakat, sedangkan keadilan sosial terwujud ketika setiap warga menghormati hak dan kewajiban orang lain.
+      </p>
+    
+      <p>
+        Selain itu, pendidikan memiliki peran penting dalam melestarikan kebudayaan nasional. Melalui kurikulum berbasis kearifan lokal, sekolah dapat memperkenalkan kembali seni, bahasa daerah, dan tradisi setempat kepada generasi mudah. Kegiatan seperti “Hari Budaya Sekolah” atau program pertukaran budaya antardaerah mampu menumbuhkan rasa bangga dan menghargai perbedaan. Ketika anak-anak memahami bahwa budaya bukan hanya warisan masa lalu, tetapi juga identitas masa depan, maka semangat nasionalisme dan persatuan akan tumbuh dengan sendirinya.
+      </p>
+    
+      <p>
+        Di sisi lain, teknologi yang awalnya dianggap sebagai ancaman terhadap budaya, kini dapat menjadi alat pelestarian yang kuat jika digunakan dengan bijak. Banyak seniman dan komunitas lokal memanfaatkan media social untuk memperkenalkan kesenian daerah seperti gamelan, wayang dan tari tradisional kepada dunia. Platform seperti Youtube, TikTok, dan Instagram menjadi wadah kreatif yang mampu menjembatani generasi mudah dengan akar budaya mereka. Dengan memadukan inovasi dan tradisi, Indonesia dapat menunjukkan kepada dunia bahwa budaya lokal dapat tetap relevan di tengah arus globalisasi tanpa kehilangan jati diri. 
+      </p>
+    
+      <p>
+        Agama dan budaya sejak lama menjadi fondasi yang menuntun kehidupan masyarakat Indonesia. Keduanya mengajarkan kita untuk hidup dengan iman, menghormati sesama, dan menjaga ciptaan Tuhan. Melalui nilai Ketuhanan, Kemanusiaan, Persatuan, Musyawarah, dan Keadilan, bangsa Indonesia belajar bahwa keindahan sejati lahir dari keseibangan antara spiritualitas dan keberdsamaa.
+      </p>
+    
+      <p>
+        Sebagai generasi penerus, kita dipanggil untuk menerawat warisan ini dengan hati yang tulus. Dengan menghormati perbedaan, menunjukkan kejujuran, dan berbuat baik, kita turut menenun benang-benang cinta dalam kehidupan berbangsa. Seperti anyaman budaya Nusantara, setiap tindakan penuh kasih dan tanggung jawab menjadi bagian dari keindahan Indonesia. Dari keberagaman kita bersatu, dari perbedaan kita kuat, itulah makna sejati Bhinneka Tunggal Ika.
+      </p>
+    
+      <h4>DAFTAR PUSTAKA</h4> 
+              
+      <p>
+        rIVE1u~g6wltYMloIkdbf1P-2zOiHfMLuNWjTPHj1orokHu9eRtvnihGIBV2ZhNArSsP2H6LnUpgBA__&Key-Pair-Id=APKAJLOHF5GGSLRBV4ZA
+      </p>
+    
+      <p> 
+        https://scholar.google.co.id/scholar?start=10&q=artikel+ilmiah+populer+agama,+budaya,+adat,+dan+tradisi+di+indonesia&hl=en&as_sdt=0,5&as_vis=1
+      </p>
+    
+      <p>
+        https://www.bps.go.id/id
+      </p>
+    </div>
+    
+
+    
+    <!-- Tentang Saya Section -->
+    <section id="tentang-saya">
+      <div class="profile-container">
+        <div class="profile-img">
+          <img src="Screenshot 2025-09-03 092351.png" alt="Michelle Lien" />
+        </div>
+        <div class="profile-info">
+          <h1>Michelle Lien</h1>
+          <h2>Pelajar dan Pencinta Budaya Indonesia</h2>
+          <p>
+            Saya adalah seorang pelajar di kelas 2B yang memiliki ketertarikan
+            mendalam terhadap budaya Indonesia. Melalui website ini, saya
+            berharap dapat berbagi pengetahuan dan kecintaan saya terhadap
+            kekayaan warisan budaya Nusantara.
+          </p>
+          <p>
+            Saya percaya bahwa dengan memahami dan melestarikan budaya, kita
+            dapat menjaga identitas bangsa Indonesia untuk generasi mendatang.
+          </p>
+
+<!-- Footer -->
+    <footer>
+      <footer class="footer">© 2025 Michelle Liem – All rights reserved.</footer>
+    </body>
+  </html>
+  
+    
+    <script>
+      function showSection(id) {
+        document.querySelectorAll("section").forEach((section) => {
+          section.classList.remove("active");
+        });
+        document.getElementById(id).classList.add("active");
+      }
+    </script>
+  </body>
+</html>
